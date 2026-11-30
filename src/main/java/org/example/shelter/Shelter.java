@@ -5,6 +5,7 @@ import org.example.model.Animal;
 import org.example.model.AnimalId;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Shelter <T extends Animal>{
@@ -18,7 +19,7 @@ public class Shelter <T extends Animal>{
         for (T animal : animals){
             System.out.println(animal);
         }
-        return animals;
+        return Collections.unmodifiableList(animals);
     }
 
     public List<T> listByAge(){
@@ -37,7 +38,7 @@ public class Shelter <T extends Animal>{
         for(T animal : animals){
             System.out.println(animal);
         }
-        return animals;
+        return Collections.unmodifiableList(animals);
     }
 
     public boolean findBySpecies(String species){
@@ -56,7 +57,7 @@ public class Shelter <T extends Animal>{
                 System.out.println(animal);
             }
         }
-        return animals;
+        return Collections.unmodifiableList(animals);
     }
 
     public String markAsAdopted(String id){

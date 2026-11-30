@@ -4,6 +4,7 @@ import org.example.model.*;
 import org.example.shelter.Shelter;
 
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
 public class ConsoleMenu {
@@ -12,10 +13,19 @@ public class ConsoleMenu {
     public ConsoleMenu(Shelter<Animal> shelter) {
         this.shelter = shelter;
     }
-    public boolean isWorking = true;
+
+    private final List<MenuOption> options = List.of(
+            new MenuOption(1, "Add animal"),
+            new MenuOption(2, "List all animals"),
+            new MenuOption(3, "Find animals"),
+            new MenuOption(4, "List available animals"),
+            new MenuOption(5, "Mark animals as adopted"),
+            new MenuOption(6, "List all animals by age"),
+            new MenuOption(0, "Exit")
+    );
 
     public void start(){
-        while (isWorking){
+        while (true){
                 printMenu();
                 int userInput = scanner.nextInt();
                 switch(userInput){
@@ -37,23 +47,20 @@ public class ConsoleMenu {
                     case 6:
                         listByAge();
                         break;
-                    default:
+                    case 0:
                         System.out.println("Goodbye !");
-                        isWorking = false;
+                        return;
+                    default:
+                        System.out.println("Incorrect input, please try again!");
                 }
+
             }
         }
-        
+
     private void printMenu(){
-        System.out.println("""
-                1. Add animal
-                2. List all animals
-                3. Find animals by species
-                4. List available animals
-                5. Mark animal as adopted
-                6. List all animals by age
-                0. Exit
-                """);
+        for(MenuOption option : options){
+            System.out.println(option.number() + ". "+ option.label());
+        }
     }
 
     private void addAnimal(){
