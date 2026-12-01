@@ -93,7 +93,7 @@ public class ConsoleMenu {
 
     public void listAllAnimals(){
         System.out.println("Listing all animals");
-        shelter.getAllAnimals();
+        shelter.getAllAnimals().forEach(System.out::println);
     }
 
     public void findAnimalsBySpecies(){
@@ -101,23 +101,23 @@ public class ConsoleMenu {
         scanner.nextLine();
         String species = scanner.nextLine();
         System.out.println("Finding species: " + species);
-        shelter.findBySpecies(species);
+        shelter.findBySpecies(species).forEach(System.out::println);
     }
 
     public void listAvailableAnimals(){
         System.out.println("Listing all available animals");
-        shelter.findAvailableAnimals();
+        shelter.findAvailableAnimals().forEach(System.out::println);
     }
     public void markAnimalsAsAdopted(){
         System.out.println("Enter animal ID");
         scanner.nextLine();
         String id = scanner.nextLine();
-        shelter.markAsAdopted(id);
+        System.out.println("Marked " + shelter.markAsAdopted(id).getFirst().getName() + " as adopted!");
     }
 
     public void listByAge(){
         System.out.println("Listing all animals by age");
-        shelter.listByAge();
+        shelter.listByAge().forEach(System.out::println);
     }
 
 

@@ -16,13 +16,13 @@ public class Shelter <T extends Animal>{
     }
 
     public List<T> getAllAnimals(){
-        for (T animal : animals){
-            System.out.println(animal);
-        }
-        return Collections.unmodifiableList(animals);
+        List<T> listedAnimals = new ArrayList<>();
+        listedAnimals.addAll(animals);
+        return listedAnimals;
     }
 
     public List<T> listByAge(){
+        List<T> listedAnimals = new ArrayList<>(animals);
         int n = animals.size();
         for(int i = 0; i < n; i++){
             int minIndex = i;
@@ -31,42 +31,41 @@ public class Shelter <T extends Animal>{
                     minIndex = j;
                 }
             }
-            T temp = animals.get(minIndex);
-            animals.set(minIndex, animals.get(i));
-            animals.set(i, temp);
+            T temp = listedAnimals.get(minIndex);
+            listedAnimals.set(minIndex, listedAnimals.get(i));
+            listedAnimals.set(i, temp);
         }
-        for(T animal : animals){
-            System.out.println(animal);
-        }
-        return Collections.unmodifiableList(animals);
+        return listedAnimals;
     }
 
-    public boolean findBySpecies(String species){
+    public List<T> findBySpecies(String species){
+        List<T> foundAnimals = new ArrayList<>();
         for(T animal: animals){
-            if (animal.getSpecies().equals(species)){
-                System.out.println(animal);
-                return true;
+            if ((animal.getSpecies().equals(species))){
+                foundAnimals.add(animal);
             }
         }
-        return false;
+        return foundAnimals;
     }
 
     public List<T> findAvailableAnimals(){
+        List<T> availableAnimals = new ArrayList<>();
         for (T animal : animals){
             if(animal.getAdoptionStatus() == AdoptionStatus.AVAILABLE){
-                System.out.println(animal);
+                availableAnimals.add(animal);
             }
         }
-        return Collections.unmodifiableList(animals);
+        return availableAnimals;
     }
 
-    public String markAsAdopted(String id){
+    public List<T> markAsAdopted(String id){
+        List<T> markedAnimals = new ArrayList<>();
         for(T animal : animals){
             if(animal.getId().toString().equals(id)){
                 animal.markAsAdopted();
-                return(("Adopted " + animal.getName() + " " + animal.getAge()));
+                markedAnimals.add(animal);
             }
         }
-        return("Can't find your animal!");
+        return markedAnimals;
     }
 }
