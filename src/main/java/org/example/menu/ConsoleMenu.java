@@ -19,7 +19,7 @@ public class ConsoleMenu {
             new MenuOption(2, "List all animals"),
             new MenuOption(3, "Find animals"),
             new MenuOption(4, "List available animals"),
-            new MenuOption(5, "Mark animals as adopted"),
+            new MenuOption(5, "Mark animal as adopted"),
             new MenuOption(6, "List all animals by age"),
             new MenuOption(0, "Exit")
     );
@@ -112,7 +112,14 @@ public class ConsoleMenu {
         System.out.println("Enter animal ID");
         scanner.nextLine();
         String id = scanner.nextLine();
-        System.out.println("Marked " + shelter.markAsAdopted(id).getFirst().getName() + " as adopted!");
+        shelter.markAsAdopted(id);
+        for (Animal animal : shelter.getAllAnimals()){
+            if(animal.getId().toString().equals(id)){
+                System.out.println("Marked your animal as adopted !");
+                return;
+            }
+        }
+        System.out.println("Wrong ID, didn't find your animal !");
     }
 
     public void listByAge(){
@@ -134,7 +141,5 @@ public class ConsoleMenu {
         Bird bird = new Bird(new AnimalId(), name, age);
         shelter.addAnimal(bird);
     }
-
-
-
+    
 }

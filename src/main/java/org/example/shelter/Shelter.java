@@ -23,11 +23,11 @@ public class Shelter <T extends Animal>{
 
     public List<T> listByAge(){
         List<T> listedAnimals = new ArrayList<>(animals);
-        int n = animals.size();
+        int n = listedAnimals.size();
         for(int i = 0; i < n; i++){
             int minIndex = i;
             for(int j = i+1;j<n;j++){
-                if(animals.get(j).getAge()<animals.get(minIndex).getAge()){
+                if(listedAnimals.get(j).getAge()<listedAnimals.get(minIndex).getAge()){
                     minIndex = j;
                 }
             }
@@ -58,7 +58,7 @@ public class Shelter <T extends Animal>{
         return availableAnimals;
     }
 
-    public List<T> markAsAdopted(String id){
+    public void markAsAdopted(String id){
         List<T> markedAnimals = new ArrayList<>();
         for(T animal : animals){
             if(animal.getId().toString().equals(id)){
@@ -66,6 +66,5 @@ public class Shelter <T extends Animal>{
                 markedAnimals.add(animal);
             }
         }
-        return markedAnimals;
     }
 }
