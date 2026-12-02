@@ -2,10 +2,8 @@ package org.example.shelter;
 
 import org.example.model.AdoptionStatus;
 import org.example.model.Animal;
-import org.example.model.AnimalId;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Shelter <T extends Animal>{

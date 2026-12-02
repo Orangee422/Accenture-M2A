@@ -3,7 +3,6 @@ package org.example.menu;
 import org.example.model.*;
 import org.example.shelter.Shelter;
 
-import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -141,5 +140,5 @@ public class ConsoleMenu {
         Bird bird = new Bird(new AnimalId(), name, age);
         shelter.addAnimal(bird);
     }
-    
+
 }
