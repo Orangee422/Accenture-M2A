@@ -111,14 +111,12 @@ public class ConsoleMenu {
         System.out.println("Enter animal ID");
         scanner.nextLine();
         String id = scanner.nextLine();
-        shelter.markAsAdopted(id);
-        for (Animal animal : shelter.getAllAnimals()){
-            if(animal.getId().toString().equals(id)){
-                System.out.println("Marked your animal as adopted !");
-                return;
-            }
+        try {
+            shelter.markAsAdopted(id);
+            System.out.println("Marked your animal as adopted !");
+        } catch (RuntimeException exception) {
+            System.out.println("Didn't understand your input!");
         }
-        System.out.println("Wrong ID, didn't find your animal !");
     }
 
     public void listByAge(){

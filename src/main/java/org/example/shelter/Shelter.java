@@ -62,7 +62,9 @@ public class Shelter <T extends Animal>{
             if(animal.getId().toString().equals(id)){
                 animal.markAsAdopted();
                 markedAnimals.add(animal);
+                return;
             }
+            throw new RuntimeException();
         }
     }
 }
